@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-4">Add New Question</h3>
+<form method="POST">
+  <div class="mb-3">
+    <label>Question Text</label>
+    <input type="text" name="question_text" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Option A</label>
+    <input type="text" name="option_a" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Option B</label>
+    <input type="text" name="option_b" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Option C</label>
+    <input type="text" name="option_c" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Option D</label>
+    <input type="text" name="option_d" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Correct Option (A/B/C/D)</label>
+    <input type="text" name="correct_option" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-success">Add Question</button>
+</form>
+{% endblock %}

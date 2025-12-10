@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Your Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>📄 Exam Results</h2>
+    <a href="{{ url_for('student_dashboard') }}">⬅ Back to Dashboard</a>
+    <table border="1" cellpadding="10" cellspacing="0">
+        <tr>
+            <th>Result ID</th>
+            <th>Score</th>
+            <th>Total</th>
+            <th>Date</th>
+        </tr>
+        {% for r in results %}
+        <tr>
+            <td>{{ r.result_id }}</td>
+            <td>{{ r.score }}</td>
+            <td>{{ r.total }}</td>
+            <td>{{ r.timestamp }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

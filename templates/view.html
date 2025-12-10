@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Questions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>📘 All Questions</h2>
+    <a href="{{ url_for('teacher_dashboard') }}">⬅ Back to Dashboard</a>
+    <table border="1" cellpadding="10" cellspacing="0">
+        <tr>
+            <th>ID</th>
+            <th>Question</th>
+            <th>Option A</th>
+            <th>Option B</th>
+            <th>Option C</th>
+            <th>Option D</th>
+            <th>Correct</th>
+        </tr>
+        {% for q in questions %}
+        <tr>
+            <td>{{ q.question_id }}</td>
+            <td>{{ q.question_text }}</td>
+            <td>{{ q.option_a }}</td>
+            <td>{{ q.option_b }}</td>
+            <td>{{ q.option_c }}</td>
+            <td>{{ q.option_d }}</td>
+            <td>{{ q.correct_option }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

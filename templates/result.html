@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5 text-center">
+    <h3>Exam Result</h3>
+    <p>Your Score: {{ score }} / {{ total }}</p>
+    
+    <a href="{{ url_for('student_dashboard') }}" class="btn btn-primary mt-3">
+        Back to Dashboard
+    </a>
+</div>
+
+{% endblock %}
+

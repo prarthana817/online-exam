@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Welcome, {{ username }}</h3>
+<a href="{{ url_for('exam') }}" class="btn btn-success">Give Exam</a>
+<a href="{{ url_for('viewdata') }}" class="btn">View Results</a>
+<a href="{{ url_for('logout') }}" class="btn">Logout</a>
+{% endblock %}

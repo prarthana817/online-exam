@@ -1,0 +1,374 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  /* ------------------ Background ------------------ */
+  body {
+    background: url("https://etimg.etb2bimg.com/photo/80025823.cms") no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.65);
+    z-index: 0;
+  }
+
+  /* ------------------ Common Container ------------------ */
+  .content-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 60px auto;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 50px 60px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(4px);
+    animation: fadeInUp 1.2s ease-in-out;
+  }
+
+  .content-container h2 {
+    text-align: left;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #003366;
+    margin-bottom: 20px;
+  }
+
+  .content-container p, .content-container ul {
+    font-size: 1.1rem;
+    color: #333;
+    line-height: 1.8;
+  }
+
+  .highlight {
+    color: #005ce6;
+    font-weight: 600;
+  }
+
+  /* ------------------ Two Column Layout ------------------ */
+  .two-column {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+
+  .two-column img {
+    width: 40%;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .two-column-text {
+    width: 55%;
+  }
+
+  /* ------------------ Extra Section ------------------ */
+  .extra-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    padding: 50px;
+    max-width: 1100px;
+    margin: 60px auto;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .extra-section img {
+    width: 45%;
+    border-radius: 12px;
+  }
+
+  .extra-section-text {
+    width: 50%;
+    padding-left: 30px;
+  }
+
+  .extra-section-text h3 {
+    color: #482a91;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+  }
+
+  .extra-section-text p {
+    color: #333;
+    line-height: 1.7;
+  }
+
+  /* ------------------ Trust Section ------------------ */
+  .trust-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #f0e3ff;
+    border-radius: 15px;
+    padding: 60px;
+    max-width: 1100px;
+    margin: 60px auto;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .trust-section-text {
+    width: 55%;
+  }
+
+  .trust-section-text h2 {
+    font-size: 2rem;
+    color: #6a2fbf;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .trust-section-text p {
+    color: #222;
+    line-height: 1.8;
+  }
+
+  .trust-section img {
+    width: 40%;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  /* ------------------ Header ------------------ */
+  .about-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    padding: 60px;
+    margin: 60px auto;
+    max-width: 1100px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    position: relative;
+    z-index: 2;
+  }
+
+  .about-header img {
+    width: 350px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .about-header-text h2 {
+    font-size: 2.2rem;
+    color: #003366;
+    font-weight: 700;
+    margin-bottom: 15px;
+  }
+
+  .about-header-text p {
+    color: #444;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  /* ------------------ Footer ------------------ */
+  footer {
+    background: linear-gradient(135deg, #002b55, #001a33);
+    color: #fff;
+    padding: 50px 0 10px;
+    font-size: 0.95rem;
+    margin-top: auto;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .footer-bottom {
+    background-color: rgba(5, 10, 20, 0.95);
+    text-align: center;
+    padding: 12px 0;
+    font-size: 0.85rem;
+    color: #ccc;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 30px;
+  }
+
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+
+<!-- ------------------ About Section (Updated with Image on Right) ------------------ -->
+<div class="content-container about-section">
+  <div class="about-content">
+    <div class="about-text">
+      <h2>About Us</h2>
+      <p>
+        Welcome to the <span class="highlight">Online Examination System</span> — a modern, secure, and intuitive platform 
+        that transforms the traditional exam process into a digital experience.
+      </p>
+    </div>
+    <div class="about-image">
+      <img src="https://static.vecteezy.com/system/resources/thumbnails/056/583/330/small/illustration-of-a-woman-taking-an-online-exam-on-a-laptop-vector.jpg" 
+           alt="About Online Exam" />
+    </div>
+  </div>
+</div>
+
+<style>
+  /* --- About Us Section Layout --- */
+  .about-section .about-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+  }
+
+  .about-section .about-text {
+    flex: 1;
+  }
+
+  .about-section .about-image {
+    flex-shrink: 0;
+  }
+
+  .about-section .about-image img {
+    width: 280px;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Responsive fix */
+  @media (max-width: 768px) {
+    .about-section .about-content {
+      flex-direction: column;
+      text-align: center;
+    }
+    .about-section .about-image img {
+      width: 80%;
+      margin-top: 20px;
+    }
+  }
+</style>
+
+
+<!-- ------------------ Vision Section ------------------ -->
+<div class="content-container">
+  <div class="two-column">
+    <div class="two-column-text">
+      <h2>Our Vision</h2>
+      <p>
+        To empower institutions with a seamless digital examination platform that saves time, 
+        enhances accuracy, and builds trust.
+      </p>
+    </div>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdwNeakn7mTWkAhTxr0nG8L_iHPRKPfrXveQ&s" alt="Our Vision">
+  </div>
+</div>
+
+<!-- ------------------ Mission Section ------------------ -->
+<div class="content-container">
+  <div class="two-column">
+    <div class="two-column-text">
+      <h2>Our Mission</h2>
+      <p>
+        To simplify examination management through technology, ensuring efficiency, transparency, 
+        and accessibility for every user.
+      </p>
+    </div>
+    <img src="https://www.epravesh.com/blog/wp-content/uploads/2017/03/Define-Online-Exam-Process.png" alt="Our Mission">
+  </div>
+</div>
+
+<!-- ------------------ Why Choose Us ------------------ -->
+<div class="content-container">
+  <div class="two-column">
+    <div class="two-column-text">
+      <h2>Why Choose Us?</h2>
+      <ul>
+        <li>✅ Intuitive dashboard for teachers and students.</li>
+        <li>🔒 Secure login system with data privacy protection.</li>
+        <li>⚡ Auto-grading and instant result analysis.</li>
+        <li>🌐 Works smoothly on all devices and browsers.</li>
+      </ul>
+    </div>
+    <img src="https://www.eklavya.com/sliderimages/why-our-customers-choose-us.png" alt="Why Choose Us">
+  </div>
+</div>
+
+<!-- ------------------ Extra Section ------------------ -->
+<div class="extra-section">
+  <img src="https://www.rapidworks.co.in/images/gallery/online-test-kolkata-education.jpg" alt="Exam Feature Image">
+  <div class="extra-section-text">
+    <h3>Enhancing the Learning Experience</h3>
+    <p>
+      Our system bridges the gap between teachers and students by integrating smart technology with learning. 
+      With automated grading and real-time analytics, educators can focus more on improvement 
+      while students gain instant feedback to enhance their skills.
+    </p>
+  </div>
+</div>
+
+<!-- ------------------ Trust Section ------------------ -->
+<div class="trust-section">
+  <div class="trust-section-text">
+    <h2>Our Pillars of Excellence and Trust</h2>
+    <p>
+      We pride ourselves on being a trusted <strong>education technology partner</strong>, built on transparency 
+      and innovation. Our commitment to quality ensures smooth examinations, reliable performance, 
+      and complete data security.
+      <br><br>
+      We emphasize <strong>clarity, fairness, and efficiency</strong> in every online test session, 
+      making sure both educators and learners can focus on growth rather than technical concerns.
+    </p>
+  </div>
+  <img src="https://www.syntacticsinc.com/wp-content/uploads/2021/12/5243315.jpg" alt="Trust Section Image">
+</div>
+
+<div class="about-header">
+  <img src="https://img.freepik.com/premium-vector/illustration-online-exam-concept_108061-2127.jpg?semt=ais_hybrid&w=740&q=80" alt="Online Exam Illustration">
+  <div class="about-header-text">
+    <h2>Smart & Secure Online Examination System</h2>
+    <p>
+      Redefining how institutions conduct tests with technology-driven accuracy, 
+      instant evaluation, and seamless accessibility for all users.
+    </p>
+  </div>
+</div>
+<!-- ------------------ Footer ------------------ -->
+<footer>
+  <div class="container">
+    <div class="row text-center text-md-start">
+      <div class="col-md-4 mb-3">
+        <h5>Online Examination System</h5>
+        <p>Making examinations simpler, smarter, and more efficient through secure digital innovation.</p>
+      </div>
+      <div class="col-md-4 mb-3">
+        <h5>Useful Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="{{ url_for('index') }}">Home</a></li>
+          <li><a href="{{ url_for('about') }}">About Us</a></li>
+          <li><a href="{{ url_for('exam') }}">Online Exam</a></li>
+          <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4 mb-3">
+        <h5>Contact Us</h5>
+        <p><i class="bi bi-geo-alt"></i> Online, Kolkata</p>
+        <p><i class="bi bi-telephone"></i> +91 9876543210</p>
+        <p><i class="bi bi-envelope"></i> support@onlineexam.com</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Online Examination System | Designed & Developed by <strong>Prarthana Ghosh</strong>
+  </div>
+</footer>
+
+{% endblock %}

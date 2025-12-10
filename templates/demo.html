@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Demo Data Table</h1>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Department</th>
+            <th>Salary</th>
+        </tr>
+        {% for id, data in demo_data.items() %}
+        <tr>
+            <td>{{ id }}</td>
+            <td>{{ data.Name }}</td>
+            <td>{{ data.Age }}</td>
+            <td>{{ data.Department }}</td>
+            <td>{{ data.Salary }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

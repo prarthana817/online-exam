@@ -1,0 +1,337 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  body {
+    background: url("https://etimg.etb2bimg.com/photo/80025823.cms") no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.55);
+    z-index: 0;
+  }
+
+  .homepage, .stats, .about, .services, .feedback {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- Homepage ---------- */
+  .center-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 85vh;
+  }
+
+  .homepage {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.88);
+    padding: 40px 60px;
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+  }
+
+  .homepage h1 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: #003366;
+  }
+
+  .homepage p {
+    font-size: 1.2rem;
+    color: #333;
+    margin: 15px 0 35px;
+  }
+
+  .btn-primary {
+    background-color: #005ce6;
+    border: none;
+  }
+
+  .btn-primary:hover {
+    background-color: #0040b3;
+  }
+
+  .btn-success {
+    background-color: #00b36b;
+    border: none;
+  }
+
+  .btn-success:hover {
+    background-color: #008f57;
+  }
+
+  /* ---------- About Us ---------- */
+  .about {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    background: rgba(255, 255, 255, 0.9);
+    margin: 60px auto;
+    max-width: 1000px;
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .about img {
+    width: 280px;
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  }
+
+  .about-text h2 {
+    color: #003366;
+    font-weight: 700;
+    margin-bottom: 15px;
+  }
+
+  .about-text p {
+    color: #333;
+    font-size: 1.1rem;
+    text-align: justify;
+  }
+
+  /* ---------- Our Services ---------- */
+  .services {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.88);
+    padding: 60px 20px;
+  }
+
+  .services h2 {
+    color: #003366;
+    font-weight: 700;
+    margin-bottom: 30px;
+  }
+
+  .service-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .service-card {
+    background: white;
+    width: 300px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .service-card:hover {
+    transform: scale(1.03);
+  }
+
+  .service-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .service-card h3 {
+    color: #003366;
+    margin-top: 15px;
+  }
+
+  .service-card p {
+    padding: 0 15px 20px;
+    color: #333;
+    font-size: 1rem;
+  }
+
+  /* ---------- Statistics ---------- */
+  .stats {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.88);
+    padding: 40px 20px;
+    margin-top: 50px;
+  }
+
+  .stats h2 {
+    color: #003366;
+    font-weight: 700;
+    margin-bottom: 25px;
+  }
+
+  .numbers {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  .numbers div {
+    font-size: 1.5rem;
+    color: #005ce6;
+    font-weight: 600;
+  }
+
+  /* ---------- Feedback ---------- */
+  .feedback {
+    background: rgba(255, 255, 255, 0.88);
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 50px;
+  }
+
+  .feedback h2 {
+    color: #003366;
+    font-weight: 700;
+    margin-bottom: 15px;
+  }
+
+  .feedback p {
+    color: #333;
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: rgba(0, 51, 102, 0.85);
+    color: white;
+    text-align: center;
+    padding: 25px 0;
+    margin-top: 60px;
+  }
+
+  footer a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    transition: 0.3s;
+  }
+
+  footer a:hover {
+    color: #ffd700;
+  }
+
+  .social-icons i {
+    margin: 0 10px;
+    font-size: 1.3rem;
+    transition: 0.3s;
+  }
+
+  .social-icons i:hover {
+    color: #00acee;
+  }
+</style>
+
+<!-- Homepage Welcome Section -->
+<div class="center-wrapper">
+  <div class="homepage">
+    <h1>Welcome to <span style="color:#005ce6;">Prarthana's Online Examination System</span></h1>
+    <p>Take your exams anytime, anywhere with ease and confidence!</p>
+
+    <a href="{{ url_for('login') }}" class="btn btn-primary me-3">Login</a>
+    <a href="{{ url_for('register') }}" class="btn btn-success">Register</a>
+  </div>
+</div>
+<!-- About Us Section -->
+<div class="about">
+  <img src="https://static.vecteezy.com/system/resources/thumbnails/056/583/330/small/illustration-of-a-woman-taking-an-online-exam-on-a-laptop-vector.jpg" alt="About Us Image">
+  <div class="about-text">
+    <h2>About Our System</h2>
+    <p>
+      Our Online Examination System is designed to simplify and digitize the testing experience. 
+      We empower educational institutions by offering a reliable, secure, and efficient platform for both students and teachers.
+      With real-time evaluation, result generation, and management tools, we make learning and assessment seamless.
+    </p>
+  </div>
+</div>
+
+<!-- Our Services Section -->
+<div class="services">
+  <h2>Our Services</h2>
+  <div class="service-cards">
+
+    <div class="service-card">
+      <img src="https://img.freepik.com/free-vector/female-student-studying-with-laptop_74855-2396.jpg" alt="Student Management">
+      <h3>Student Management</h3>
+      <p>Track student performance, attendance, and exam records efficiently.</p>
+    </div>
+
+    <div class="service-card">
+      <img src="https://varthana.com/school/wp-content/uploads/2023/02/B166.jpg" alt="Teacher Management">
+      <h3>Teacher Management</h3>
+      <p>Empower teachers with smart tools for exam creation, grading, and monitoring progress.</p>
+    </div>
+
+    <div class="service-card">
+      <img src="https://cdn.symphonyx.in/fetch/2/01/100/blobid1621254119322.svg" alt="Course Management">
+      <h3>Course Management</h3>
+      <p>Organize courses, subjects, and question banks with structured data handling.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Statistics Section -->
+<div class="stats">
+  <h2>Our Achievements</h2>
+  <div class="numbers">
+    <div>500+ Students</div>
+    <div>50+ Teachers</div>
+    <div>1000+ Exams Conducted</div>
+  </div>
+</div>
+
+<!-- Feedback Section -->
+<div class="feedback">
+  <h2>What Our Users Say</h2>
+  <p>"This platform made online exams so simple and stress-free!"</p>
+  <p>"User-friendly interface and quick results — perfect for both teachers and students."</p>
+</div>
+
+
+<!-- ---------- Footer ---------- -->
+  <footer>
+    <div class="container">
+      <div class="row text-center text-md-start">
+        <div class="col-md-4 mb-3">
+          <h5>Online Examination System</h5>
+          <p>Our platform helps institutions manage student exams efficiently with automation, accuracy, and user-friendly design.</p>
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <h5>Useful Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="{{ url_for('about') }}">About Us</a></li>
+            <li><a href="{{ url_for('exam') }}">Online Exam</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <h5>Contact Us</h5>
+          <p><i class="bi bi-geo-alt"></i> online portal, Kolkata</p>
+          <p><i class="bi bi-telephone"></i> +91 9876543210</p>
+          <p><i class="bi bi-envelope"></i> support@onlineexam.com</p>
+          <p>Visitor Count: <strong>600,004</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2025 Online Examination System | Designed & Developed by <strong>Prarthana Ghosh</strong>
+    </div>
+  </footer>
+
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+{% endblock %}
